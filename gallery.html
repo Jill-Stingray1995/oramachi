@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご当地イラストギャラリー | おらマチ</title>
+<meta name="description" content="日本各地の風景や文化を描く、おらマチの完全非営利の創作イラストギャラリー。">
+<link rel="canonical" href="https://oramachi-jp.com/gallery.html">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<meta name="theme-color" content="#263A5C">
+<style>
+:root{color-scheme:light;--ink:#263A5C;--muted:#647080;--paper:#faf9f6;--line:#dce0e5;--accent:#263A5C;--stage:#182941;--white:#fff;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.7}
+button,a{touch-action:manipulation}
+button,input{font:inherit}
+a{color:inherit;text-underline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid #e6ad55;outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:1160px;padding-inline:clamp(18px,4vw,48px);margin-inline:auto}
+header .wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:1.4rem;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.home{font-size:.9rem;font-weight:600;white-space:nowrap}
+main{padding-block:clamp(34px,6vw,70px) 44px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.25;margin:0 0 14px;letter-spacing:-.045em}
+.intro{margin:0 0 30px;color:var(--muted)}
+.gallery{overflow:hidden;border-radius:var(--radius);background:var(--stage);box-shadow:0 5px 24px #172c2a18}
+.stage{min-height:clamp(280px,44vw,590px);aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
+.stage img{width:100%;height:100%;display:block;object-fit:contain;position:absolute;inset:0}
+.empty{display:grid;text-align:center;justify-items:center;gap:12px;color:#e1ebe7;padding:24px}
+.empty .frame{width:62px;height:45px;border:2px solid #afc4b7;border-radius:4px;position:relative;overflow:hidden}
+.empty .frame::before{content:'';position:absolute;width:10px;height:10px;border:2px solid #afc4b7;border-radius:50%;top:7px;right:10px}
+.empty .frame::after{content:'';position:absolute;left:11px;bottom:-14px;width:40px;height:40px;border-top:2px solid #afc4b7;border-left:2px solid #afc4b7;transform:rotate(45deg)}
+.empty strong{font-size:1.15rem;letter-spacing:.03em}
+.empty p{margin:0;font-size:.92rem;color:#bdcec6}
+.controls{background:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.info p{margin:0;color:var(--muted);font-size:.85rem}
+.info h2{margin:0;font-size:1.2rem}
+.actions{display:flex;align-items:center;gap:8px}
+button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+button:hover{background:#edf3ef;border-color:var(--accent)}
+#play{min-width:80px}
+#count{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:60px;text-align:center;color:var(--muted);font-size:.9rem}
+.thumb-strip{display:flex;overflow:auto;gap:10px;padding:12px 0;margin:10px 0}
+.thumb{flex:0 0 115px;background:#fff;overflow:hidden;padding:3px;border:2px solid transparent;text-align:start;color:var(--ink)}
+.thumb[aria-current="true"]{border-color:var(--accent)}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block}
+.thumb span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:5px 3px 0;font-size:.78rem}
+.notice{border-top:1px solid var(--line);margin-top:44px;padding-top:24px}
+.notice h2{font-size:1rem;margin:0 0 8px}
+.notice p{font-size:.9rem;color:var(--muted);margin:0 0 12px;max-width:900px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.85rem}
+[hidden]{display:none!important}
+@media(max-width:600px){header .wrap{min-height:60px}.controls{padding:14px;gap:12px}.actions{width:100%;justify-content:space-between}.stage{aspect-ratio:4/3;min-height:0}.thumb{flex-basis:100px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">おら<span style="color:#C1432E;">マチ</span></a><a class="home" href="./">メインページへ戻る</a></div></header>
+<main class="wrap">
+<h1>ご当地イラストギャラリー</h1>
+<p class="intro">日本各地の風景、文化、そこに暮らす人々を描いたイラスト作品集。</p>
+<section class="gallery" aria-label="イラストのスライドショー">
+<div class="stage" id="stage">
+<div class="empty" id="empty"><span class="frame" aria-hidden="true"></span><strong>作品公開準備中</strong><p>イラストは順次掲載します。</p></div>
+<img id="art" alt="" hidden>
+</div>
+<div class="controls" id="controls" hidden>
+<div class="info" aria-live="polite"><p id="area"></p><h2 id="title"></h2></div>
+<div class="actions"><button id="prev" type="button" aria-label="前の作品">前へ</button><span id="count"></span><button id="next" type="button" aria-label="次の作品">次へ</button><button id="play" type="button" aria-pressed="false">再生</button></div>
+</div>
+</section>
+<div class="thumb-strip" id="thumbs" role="group" aria-label="作品一覧" hidden></div>
+<section class="notice" aria-labelledby="notice-title">
+<h2 id="notice-title">掲載作品について</h2>
+<p>本ページは、日本各地の風景や文化を題材とした完全非営利の創作イラストギャラリーです。</p>
+<p>掲載作品はAIを活用して制作したフィクションであり、登場する人物やキャラクター、描写される出来事は創作上の表現です。実在する自治体・企業・団体等による公式作品ではありません。</p>
+<p>権利上の問題がございましたら、<a href="./faq.html#report">お問い合わせください</a>。</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="./">おらマチ</a></div></footer>
+<script>
+'use strict';
+// 公開許可を確認した作品のみ追加する。
+// 例: {src:'gallery-images/xxxxx.webp', area:'都道府県・自治体名', title:'作品名', alt:'イラストの簡潔な説明'}
+const works = [];
+let index = 0, timer = null, playing = false;
+const $ = id => document.getElementById(id);
+const art=$('art'), empty=$('empty'), controls=$('controls'), thumbs=$('thumbs');
+function show(i){
+  if(!works.length)return;
+  index=(i+works.length)%works.length;
+  const work=works[index];
+  art.src=work.src;
+  art.alt=work.alt||[work.area,work.title].filter(Boolean).join(' ');
+  $('area').textContent=work.area||'';
+  $('title').textContent=work.title||work.area||'ご当地イラスト';
+  $('count').textContent=(index+1)+' / '+works.length;
+  Array.from(thumbs.children).forEach((t,j)=>t.setAttribute('aria-current',String(j===index)));
+}
+function pause(){
+  playing=false; clearInterval(timer); timer=null;
+  $('play').textContent='再生'; $('play').setAttribute('aria-pressed','false');
+}
+function play(){
+  if(works.length<2)return;
+  pause(); playing=true;
+  $('play').textContent='一時停止'; $('play').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>show(index+1),5500);
+}
+function manual(i){pause();show(i)}
+if(works.length){
+  empty.hidden=true;art.hidden=false;controls.hidden=false;thumbs.hidden=false;
+  for(let i=0;i<works.length;i++){
+    const w=works[i],b=document.createElement('button'),im=document.createElement('img'),label=document.createElement('span');
+    b.type='button';b.className='thumb';
+    b.setAttribute('aria-label',w.title||w.area||'作品 '+(i+1));
+    im.src=w.src;im.alt='';im.loading='lazy';label.textContent=w.area||w.title||'作品 '+(i+1);
+    b.append(im,label);b.addEventListener('click',()=>manual(i));thumbs.append(b);
+  }
+  $('prev').addEventListener('click',()=>manual(index-1));
+  $('next').addEventListener('click',()=>manual(index+1));
+  $('play').addEventListener('click',()=>playing?pause():play());
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('button,a,input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowLeft'){e.preventDefault();manual(index-1)}
+    if(e.key==='ArrowRight'){e.preventDefault();manual(index+1)}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+  art.addEventListener('error',()=>{art.hidden=true;empty.hidden=false;empty.querySelector('strong').textContent='画像を読み込めません';empty.querySelector('p').textContent='別の作品をお選びください。'});
+  art.addEventListener('load',()=>{art.hidden=false;empty.hidden=true});
+  show(0);
+  if(works.length<2){$('prev').hidden=true;$('next').hidden=true;$('play').hidden=true;thumbs.hidden=true}
+  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+}
+</script>
+</body>
+</html>
